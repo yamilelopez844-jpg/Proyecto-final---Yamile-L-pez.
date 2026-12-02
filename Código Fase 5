@@ -1,0 +1,64 @@
+# Nombre: Rosa Yamile Lopez Alfonso
+# C.C: 1.074.416.343
+# Curso: Fundamentos de Programacion (213022)
+# Fase 5 - Evaluacion Final POA
+# Problema 3: Reabastecimiento de inventario
+
+ANCHO_INFORME = 78
+
+
+def calcular_cantidad_pedir(stock_actual, stock_minimo):
+    """Devuelve la cantidad exacta (>= 0) a solicitar segun stock actual y minimo."""
+    if stock_actual < 0 or stock_minimo < 0:
+        raise ValueError("Las cantidades de stock no pueden ser negativas.")
+    if stock_actual < stock_minimo:
+        return stock_minimo - stock_actual
+    return 0
+
+
+def clasificar_accion(stock_actual, stock_minimo, cantidad_pedir):
+    """Indica la accion sugerida para quien toma la decision de compra."""
+    if cantidad_pedir > 0:
+        return "Pedir"
+    if stock_actual == stock_minimo:
+        return "En el limite (no pedir)"
+    return "Stock suficiente"
+
+
+def generar_informe(matriz_inventario):
+    """Recorre la matriz con un ciclo y muestra el informe de reabastecimiento."""
+    print("=" * ANCHO_INFORME)
+    print("INFORME DE REABASTECIMIENTO DE INVENTARIO")
+    print("=" * ANCHO_INFORME)
+    print(f"{'Codigo':<8} | {'Articulo':<22} | {'Actual':>6} | {'Minimo':>6} | {'Pedir':>5} | {'Acción'}")
+    print("-" * ANCHO_INFORME)
+
+    total_pedir = 0
+
+    for fila in matriz_inventario:
+        # Formato: [Codigo, Nombre, Stock actual, Stock minimo requerido]
+        codigo, nombre, stock_actual, stock_minimo = fila
+        cantidad = calcular_cantidad_pedir(stock_actual, stock_minimo)
+        accion = clasificar_accion(stock_actual, stock_minimo, cantidad)
+        total_pedir += cantidad
+
+        print(f"{codigo:<8} | {nombre:<22.22} | {stock_actual:>6} | {stock_minimo:>6} | {cantidad:>5} | {accion}")
+
+    print("-" * ANCHO_INFORME)
+    print(f"Total de unidades a pedir: {total_pedir}")
+    print("=" * ANCHO_INFORME)
+
+
+def main():
+    inventario = [
+        ["ART-001", "Teclado USB", 8, 15],
+        ["ART-002", "Mouse inalambrico", 22, 20],
+        ["ART-003", "Monitor 24 pulgadas", 5, 10],
+        ["ART-004", "Cable HDMI", 30, 30],
+        ["ART-005", "Diadema", 3, 12],
+    ]
+    generar_informe(inventario)
+
+
+if __name__ == "__main__":
+    main()
